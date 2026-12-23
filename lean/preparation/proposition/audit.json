@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "第三项直接返回三，第四项用前三项的权重计数并得到一。",
+      "clause": "seed",
+      "conclusion": "新下标一、二、三分别返回一、二、三，下一步才进入子集计数。",
+      "definitions": "shentu 取长度为 n 的前缀在位置 n 的值，参数三固定初值个数。",
+      "dependencies": "自然数递归通过 old 保留前一步所有已经写入的下标。",
+      "hypotheses": "初值分支须满足新下标不超过三。零下标只留在内部递归当中。",
+      "nonvacuity": "第一个前缀从空状态写入一，因此初值定义确实产生公开数列。",
+      "quantifiers": "初值只量化正整数下标一至三。三是新下标受初值分支覆盖的最后一个数。",
+      "scope_and_credit": "这一初值选自固定版本第五行。第七行的另外两种初值分别审阅。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空前缀的内部值零不会被选入。第一步写入一，第四步离开初值分支。",
+      "clause": "initial",
+      "conclusion": "该分支把下标本身写成权重，所以前三项是公示的三个整数。",
+      "definitions": "seed 为预先规定初值的最后一个正下标，在这六个目标中固定为三。",
+      "dependencies": "定义依赖 Nat.rec 的前一步函数，不依赖数值表中的任何猜测。",
+      "hypotheses": "只有查询位置等于新下标时才读初值分支，其他位置读取旧前缀。",
+      "nonvacuity": "以 seed 等于三取第三步，位置二仍等于二，位置三新增为三。",
+      "quantifiers": "前缀由长度参数递归，条件 下一下标 不超过 seed 仅限制新写入位置。",
+      "scope_and_credit": "这一分支对应固定版本第五行的初始条件，源作者的权重规则保持原样。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第四项的可选下标为一至三。当前下标四及以后的下标都不可选。",
+      "clause": "subset",
+      "conclusion": "幂集和原文的下标选择逐一对应，空集也在对应之内。",
+      "definitions": "range n 的元素零到 前一下标，经 j 加一对应原文的一到 n。",
+      "dependencies": "Finset.range、powerset 和平移 j 加一给出所需的有限集对应。",
+      "hypotheses": "每个下标在 Finset 中至多出现一次。使用计数分支时 下一下标 至少为四。",
+      "nonvacuity": "第四项确有一个集合，即一和三组成的集合，其权重总和为四。",
+      "quantifiers": "写入新的正下标 下一下标 时，幂集覆盖 range n 的全部有限下标子集。",
+      "scope_and_credit": "原文第五至六行明确选择下标。该形式化保留这一限定和原文的差异说明。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集的和为零，在递归阶段不满足大于等于四的目标。",
+      "clause": "sum",
+      "conclusion": "只有总和精确等于新下标的集合进入计数，因而满足原始递归条件。",
+      "definitions": "old (j+1) 是按原文从一开始编号的、此前已经写入的权重。",
+      "dependencies": "求和用旧前缀，故不会依赖正在定义的同一项，也不会访问未来项。",
+      "hypotheses": "滤器要求自然数总和等于正在生成的正下标 下一下标。",
+      "nonvacuity": "第五项中下标二和三的权重二加三等于五，确实通过筛选。",
+      "quantifiers": "求和变量 j 遍历任意一个已选的有限下标集合，外层遍历所有此类集合。",
+      "scope_and_credit": "等式直接对应固定版本第五行。求和值相同的不同集合仍分别计数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第四项通过筛选的仅为下标一和三的集合，因此基数为一。",
+      "clause": "count",
+      "conclusion": "所得自然数正是该下标处的子集数，并由递归写入这一位置。",
+      "definitions": "card 是筛选后的有限下标集合的基数，数的是满足条件的集合。",
+      "dependencies": "Finset.filter 保留满足等式的元素，随后 Finset.card 计数。",
+      "hypotheses": "每个计入的集合已经通过当步总和等于当前下标的筛选。",
+      "nonvacuity": "第五项有两组不同下标集合通过筛选，给出可直接检查的基数二。",
+      "quantifiers": "正下标四及以上每一步对整个有限幂集筛选并计数，范围无额外上限。",
+      "scope_and_credit": "固定版本第五至六行的计数针对位置。两个同重的集合不合并。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第四步还不能选下标四。第五步可以把下标一和四同时选入。",
+      "clause": "distinct",
+      "conclusion": "下标一和四在第五步之前都具权重一，仍是互不相同的可选位置。",
+      "definitions": "幂集的元素是下标集合。old 到权重的求值在选择完成后才发生。",
+      "dependencies": "依据幂集中的下标身份和递归保持旧权重两点，无需对相同数值特殊处理。",
+      "hypotheses": "单次选择限于此前下标且每个位置至多一次，不要求权重互异。",
+      "nonvacuity": "第五步的集合一、三、四把两个权重一同时计入，确实得到五。",
+      "quantifiers": "任意两个不同正下标都代表两个独立的选择，即使相应权重相等。",
+      "scope_and_credit": "这是固定版本第六行对可无限重复使用旧项的另一数列所作的区别。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "七十八包含在量词内。以 k 等于七十八复算比值，得到约一点零四四。",
+      "clause": "uniform",
+      "conclusion": "两倍下一项的八次幂至多是三倍当前项的八次幂，等价于原文的实数比较。",
+      "definitions": "相邻项为 当前项 及 下一项，权重是自然数，比较因子是三除以二的八次方根。",
+      "dependencies": "使用非负整数嵌入实数、正的常数和八次幂单调性，不需除以任何数列项。",
+      "hypotheses": "采用同一个三项初值的数列。对非负实数取八次幂保序并反映次序。",
+      "nonvacuity": "已复算到 k 等于一万九千九百九十九；这个有限区间不能确定全称假设。",
+      "quantifiers": "自然数 k 从七十八起全部量化。全称目标没有两万的截止条件。",
+      "scope_and_credit": "固定版本第十一行保留此全称界为开放问题。第十二行只把它作为归纳证明的前提。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 为 20001 时强归纳基包含 前一下标。选到的四个补数都严格大于 当前下标的四分之一，故在归纳范围内。",
+      "clause": "then",
+      "conclusion": "得到所有 n 至少为八时严格超过下标的条件结果，方向与原文不等式一致。",
+      "definitions": "后件比较正下标 n 与实际生成的计数。前件的八次幂测试与实数上界等价。",
+      "dependencies": "四簇集合按唯一所含的大于 当前下标的一半 的权重下标区分，各簇通过加该下标保持注入。",
+      "hypotheses": "第十二行用有限窗口作强归纳基，再使用假设及最后一个不超过 n 一半的权重。",
+      "nonvacuity": "n 等于八的基础比较为十超过八；这里并不宣称前件的无限范围已经成立。",
+      "quantifiers": "全称相邻界为一个前件。只有该前件成立时，才推出对每个 n 至少为八的断言。",
+      "scope_and_credit": "固定版本第十一至十二行及引用中的书面证明承担条件推论。独立的上界问题保持开放。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0676899e095c387fb12984554e299d22d343cec2ebeb6550115b45eddf27562a",
+  "repository": "lean4human/L4H-20261223-005806-565C-ShentuSuccessiveBoundImpliesIndexGrowth",
+  "reviewer_operation": "site-review-PUTTVFJfZY5qI0LU2QqmkoYBM0OVFEeDCOwnLHWswAs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "先逐条核对三项初值、下标幂集、权重和和基数，再对照冻结文本及双语发布中的完整断言。原文、量词、Lean 自然数或实数边界以及依赖均按下面的各子句核对。令 q 为三除以二的八次方根。n 大于两万时 j 从七十八至 当前下标之前的第二个下标 的范围内存在；对离 j 最多四步的项，权重不超过 q 的四次方乘以 当前下标的一半，小于 当前下标的四分之三。归纳给 前一项 至少为 n，故四个下标都在 当前下标之前的第二个下标 以内，由 j 的极大性权重又大于 当前下标的一半。补数 m 在 当前下标的四分之一 与 当前下标的一半 之间，因而至少为八且小于 n。每个补数对应的集合可注入到 当前项，四簇由唯一的重项区分，总计严格超过 n。书面证明引用精确指向固定版本第十二行。",
+  "source_digest": "2fa806b0273acf7c2858b805b6bbfcfbde76f1ba1f08f91108be07bfa47c6dc7",
+  "target_id": "proposition"
+}
