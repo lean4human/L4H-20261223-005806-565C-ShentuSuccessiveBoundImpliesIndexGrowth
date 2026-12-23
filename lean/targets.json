@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "fc1f7cfc10b3676d9ad97f2f76669594499435965d3aa842d40e06d245dc5810",
-      "source": {
-        "revision": "727c008aac48032590493c186294fca4d4fcd7a2",
-        "path": "README.md",
-        "sha256": "2fa806b0273acf7c2858b805b6bbfcfbde76f1ba1f08f91108be07bfa47c6dc7",
-        "authors": [
-          "Buyun Shentu"
-        ],
-        "locator": "OEIS A400093, revision eleven, line 11, second sentence giving the conditional result, with the rule in lines 5 and 6",
-        "prior_credit": "Buyun Shentu introduced the sequence and the growth questions. His revision of December 6 distinguishes the unproved bound on successive terms from the implication it would yield."
-      },
       "reading": {
         "en": {
           "statement": "Set $a(1)=1$, $a(2)=2$ and $a(3)=3$. For every integer $n\\ge4$, let $a(n)$ count the subsets $S\\subseteq\\{1,\\ldots,n-1\\}$ for which $\\sum_{k\\in S}a(k)=n$. If $a(k+1)\\le (3/2)^{1/8}a(k)$ for every integer $k\\ge78$, then $a(n)>n$ for every integer $n\\ge8$.",
@@ -35,7 +23,43 @@
           "title": "相邻项上界蕴含 Shentu 的子集计数从第八项起超过下标",
           "value": "这一推论明确了一个相邻项上界怎样导出从第八项起的逐项下界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The eighth power comparison is equivalent over nonnegative counts, including zero. The hypothesis starts at seventy-eight, the conclusion at eight. The entire universally quantified hypothesis precedes the conclusion.",
+        "correspondence": {
+          "conclusion": "Under the single uniform bound on consecutive counts, all counts starting at the eighth exceed their indices.",
+          "correspondence": "At step n plus one the stored prefix is unchanged on the first n indices. Each member j of the zero-based range selects the previous value at j plus one. Taking the cardinality after filtering its powerset counts each admissible set of indices once. Seeding three indices fixes the requested sequence without assuming the existence of a solution to the recursion. The eighth power comparison is equivalent over nonnegative counts, including zero. The hypothesis starts at seventy-eight, the conclusion at eight. The entire universally quantified hypothesis precedes the conclusion.",
+          "definitions": "Indices are positive integers. Each index may be chosen at most once. Equal values at different indices can be chosen independently, as with $a(1)=a(4)=1$.",
+          "hypotheses": "Every successive pair starting at index seventy-eight satisfies the stated upper bound.",
+          "reviewer": "site-review-PUTTVFJfZY5qI0LU2QqmkoYBM0OVFEeDCOwnLHWswAs",
+          "scope": "The eighth power comparison is equivalent over nonnegative counts, including zero. The hypothesis starts at seventy-eight, the conclusion at eight. The entire universally quantified hypothesis precedes the conclusion.",
+          "source_statement": "Set $a(1)=1$, $a(2)=2$ and $a(3)=3$. For every integer $n\\ge4$, let $a(n)$ count the subsets $S\\subseteq\\{1,\\ldots,n-1\\}$ for which $\\sum_{k\\in S}a(k)=n$. If $a(k+1)\\le (3/2)^{1/8}a(k)$ for every integer $k\\ge78$, then $a(n)>n$ for every integer $n\\ge8$."
+        },
+        "dependencies": "Finite sets, powersets, sums and natural recursion define the counts. Real functions express the limits or rounded data where applicable. There is no assumed sequence or unproved lemma.",
+        "domains": "Indices are positive integers. Each index may be chosen at most once. Equal values at different indices can be chosen independently, as with $a(1)=a(4)=1$.",
+        "evidence": {
+          "audit_sha256": "7775ef23d2bc7c1ad200efa455c89d5543e6c4bb62b8ff9140676485e9c27cce",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0676899e095c387fb12984554e299d22d343cec2ebeb6550115b45eddf27562a"
+        },
+        "nonvacuity": "The prefix is defined by natural number recursion for every input. The fourth term is one, and the fifth counts two different subsets.",
+        "preparer": "site-publication-727c008aac48032590493c186294fca4d4fcd7a2",
+        "reviewer": "site-review-PUTTVFJfZY5qI0LU2QqmkoYBM0OVFEeDCOwnLHWswAs",
+        "source_sha256": "2fa806b0273acf7c2858b805b6bbfcfbde76f1ba1f08f91108be07bfa47c6dc7",
+        "target_digest": "fc1f7cfc10b3676d9ad97f2f76669594499435965d3aa842d40e06d245dc5810"
+      },
+      "source": {
+        "authors": [
+          "Buyun Shentu"
+        ],
+        "locator": "OEIS A400093, revision eleven, line 11, second sentence giving the conditional result, with the rule in lines 5 and 6",
+        "path": "README.md",
+        "prior_credit": "Buyun Shentu introduced the sequence and the growth questions. His revision of December 6 distinguishes the unproved bound on successive terms from the implication it would yield.",
+        "revision": "727c008aac48032590493c186294fca4d4fcd7a2",
+        "sha256": "2fa806b0273acf7c2858b805b6bbfcfbde76f1ba1f08f91108be07bfa47c6dc7"
+      },
+      "state": "ready",
+      "target_digest": "fc1f7cfc10b3676d9ad97f2f76669594499435965d3aa842d40e06d245dc5810"
     }
   }
 }
