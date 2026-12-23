@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-005806-565C-ShentuSuccessiveBoundImpliesIndexGrowth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "fc1f7cfc10b3676d9ad97f2f76669594499435965d3aa842d40e06d245dc5810",
+      "source": {
+        "revision": "727c008aac48032590493c186294fca4d4fcd7a2",
+        "path": "README.md",
+        "sha256": "2fa806b0273acf7c2858b805b6bbfcfbde76f1ba1f08f91108be07bfa47c6dc7",
+        "authors": [
+          "Buyun Shentu"
+        ],
+        "locator": "OEIS A400093, revision eleven, line 11, second sentence giving the conditional result, with the rule in lines 5 and 6",
+        "prior_credit": "Buyun Shentu introduced the sequence and the growth questions. His revision of December 6 distinguishes the unproved bound on successive terms from the implication it would yield."
+      },
+      "reading": {
+        "en": {
+          "statement": "Set $a(1)=1$, $a(2)=2$ and $a(3)=3$. For every integer $n\\ge4$, let $a(n)$ count the subsets $S\\subseteq\\{1,\\ldots,n-1\\}$ for which $\\sum_{k\\in S}a(k)=n$. If $a(k+1)\\le (3/2)^{1/8}a(k)$ for every integer $k\\ge78$, then $a(n)>n$ for every integer $n\\ge8$.",
+          "title": "A bound on successive counts implies that Shentu's sequence exceeds the index",
+          "value": "This separates an explicit upper bound on successive terms from the lower bound for the whole sequence that would follow."
+        },
+        "zh": {
+          "statement": "取 $a(1)=1$、$a(2)=2$、$a(3)=3$。对每个整数 $n\\ge4$，记 $a(n)$ 为满足 $\\sum_{k\\in S}a(k)=n$ 的下标子集 $S\\subseteq\\{1,\\ldots,n-1\\}$ 的个数。若对所有整数 $k\\ge78$ 都有 $a(k+1)\\le(3/2)^{1/8}a(k)$，则对所有整数 $n\\ge8$ 都有 $a(n)>n$。",
+          "title": "相邻项上界蕴含 Shentu 的子集计数从第八项起超过下标",
+          "value": "这一推论明确了一个相邻项上界怎样导出从第八项起的逐项下界。"
+        }
+      }
+    }
+  }
 }
